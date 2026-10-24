@@ -1,43 +1,37 @@
 #include <iostream>
 
-#pragma region is_prime
+// заполнить массив из 10 элементов целочисленными значениями.
+// Найти максимальное, минимальное значение и сумму элементов
 
-bool is_prime(int number) {
-  // Проверить если число является простым
-  // Использую guard clauses для читабельности
-  
-  if (number < 2) {
-    return false;
-  }
-  
-  if (number != 2 && number % 2 == 0) {
-    return false;
-  }
-  
-  for (int i{3}; i < number; i += 2) {
-    if (number % i == 0) {
-      return false;
-    }
-  }
-  
-  return true;
-}
-
-#pragma endregion
-
-#pragma region main
+#pragma region min_max_and_sum
 
 int main() {
-  int number{};
+  // девять элементов, десятый - дефолтный: 0
+  int arr[10]{ 3, 3, 3, 3, 3, 3, 3, 3, 6 };
 
-  std::cout << "Enter a number: ";
-  std::cin >> number;
+  int min{};
+  int max{};
+  int sum{};
 
-  bool prime{is_prime(number)};
-  std::cout << (prime ? "Prime\n" : "Not prime\n");
+  for (int i{}; i < 10; i++) {
+    if (arr[i] < min) {
+      min = arr[i];
+      continue;
+    }
+
+    if (arr[i] > max) {
+      max = arr[i];
+      continue;
+    }
+
+    sum += arr[i];
+  }
+
+  std::cout << "Минимальное значение: " << min << '\n';
+  std::cout << "Максимальное значение: " << max << '\n';
+  std::cout << "Сума элементов: " << sum << '\n';
 
   return 0;
 }
 
 #pragma endregion
-
