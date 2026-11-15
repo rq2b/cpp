@@ -1,35 +1,22 @@
 #include <iostream>
 
-// Cоздать массив минимум из 10 элементов, заполнить числами.
-// Запросить у пользователя число от 0 до 9 (проверить правильность ввода).
-// Проверить наличие этого числа в массиве и в случае успеха вывести все соответствующие индексы.
+// Сделать калькулятор стоимости поездки на авто.
+// Входные данные: расстояние в км, расход топлива на 100 км, стоимость 1л топлива.
 
-#pragma region number_in_array
+#pragma region trip_price
+
+float calculate_trip_price(float distance_km, float fuel_per_100km, float fuel_price) {
+  return (distance_km * 0.01 * fuel_per_100km) * fuel_price;
+}
 
 int main() {
-  // девять элементов, десятый - дефолтный: 0
-  int arr[10]{ 3, 3, 3, 3, 3, 3, 3, 11, 6 };
+  float distance_km{ 16.0 };
+  float fuel_per_100_km{ 30.0 };
+  float fuel_price{ 80.0 };
 
-  int user{};
-  std::cout << "Введите число. Если оно есть в списке - выведутся все индексы данного числа: ";
-  std::cin >> user;
+  float trip_price = calculate_trip_price(distance_km, fuel_per_100_km, fuel_price);
 
-  if (!user) {
-    std::cerr << "Введите число.\n";
-    return 1;
-  }
-
-  if (0 > user || 9 < user) {
-    std::cerr << "Введите число от 0 до 9.\n";
-    return 1;
-  }
-
-  for (int i{}; i < 10; i++) {
-    if (arr[i] == user) {
-      std::cout << i << '\n';
-    }
-  }
-
+  std::cout << "Стоимость поездки: " << trip_price << "грн" << '\n';
   return 0;
 }
 
