@@ -1,22 +1,46 @@
 #include <iostream>
 
-// Сделать калькулятор стоимости поездки на авто.
-// Входные данные: расстояние в км, расход топлива на 100 км, стоимость 1л топлива.
+// Напишите функцию:
+// 
+// void applyToArray(int* arr, int count, int (*f)(int));
+// Она заменяет каждый элемент массива на f(элемент).
+// Продемонстрируйте работу на массиве {1, 2, 3, 4},
+// применив к нему square, а затем negate (функции из задачи 1,
+// с выводом массива до и после каждого преобразования
+// - например, через вспомогательную printArray.
+// 
+// int a[] = {1, 2, 3, 4};
+// applyToArray(a, 4, square);   // a = {1, 4, 9, 16}
+// applyToArray(a, 4, negate);   // a = {-1, -4, -9, -16}
 
-#pragma region trip_price
+#pragma region apply_to_array
 
-float calculate_trip_price(float distance_km, float fuel_per_100km, float fuel_price) {
-  return (distance_km * 0.01 * fuel_per_100km) * fuel_price;
+void printArray(int* arr, int size) {
+  for (int i{}; i < size; i++) {
+    std::cout << arr[i] << ' ';
+  }
+
+  std::cout << '\n';
+}
+
+auto square = [](int x) {return x * x; };
+auto negate = [](int x) {return -x; };
+
+void applyToArray(int* arr, int size, int (*func)(int)) {
+  for (int i{}; i < size; i++) {
+    arr[i] = func(arr[i]);
+  }
 }
 
 int main() {
-  float distance_km{ 16.0 };
-  float fuel_per_100_km{ 30.0 };
-  float fuel_price{ 80.0 };
+  int a[] = {1, 2, 3, 4};
 
-  float trip_price = calculate_trip_price(distance_km, fuel_per_100_km, fuel_price);
+  applyToArray(a, 4, square);
+  printArray(a, 4);
 
-  std::cout << "Стоимость поездки: " << trip_price << "грн" << '\n';
+  applyToArray(a, 4, negate);
+  printArray(a, 4);
+
   return 0;
 }
 
