@@ -1,47 +1,53 @@
 #include <iostream>
+#include <algorithm>
 
-// Напишите функцию:
-// 
-// void applyToArray(int* arr, int count, int (*f)(int));
-// Она заменяет каждый элемент массива на f(элемент).
-// Продемонстрируйте работу на массиве {1, 2, 3, 4},
-// применив к нему square, а затем negate (функции из задачи 1,
-// с выводом массива до и после каждого преобразования
-// - например, через вспомогательную printArray.
-// 
-// int a[] = {1, 2, 3, 4};
-// applyToArray(a, 4, square);   // a = {1, 4, 9, 16}
-// applyToArray(a, 4, negate);   // a = {-1, -4, -9, -16}
+using namespace std;
 
-#pragma region apply_to_array
+struct DynamicArray {
+  int size;
+  int capacity;
+  int* data;
+};
 
-void printArray(int* arr, int size) {
-  for (int i{}; i < size; i++) {
-    std::cout << arr[i] << ' ';
-  }
-
-  std::cout << '\n';
+bool isArrayValid(const DynamicArray* const arr) {
+  return arr != nullptr && arr->data != nullptr && arr->size > 0;
 }
 
-auto square = [](int x) {return x * x; };
-auto negate = [](int x) {return -x; };
-
-void applyToArray(int* arr, int size, int (*func)(int)) {
-  for (int i{}; i < size; i++) {
-    arr[i] = func(arr[i]);
+void sortArray(DynamicArray* const arr) {
+  if (!isArrayValid(arr)) {
+    return;
   }
+
+  sort(arr->data, arr->data + arr->size);
+}
+
+void printArray(const DynamicArray* const arr) {
+  if (!isArrayValid(arr)) {
+    return;
+  }
+
+  for (int i = 0; i < arr->size; i++) {
+    cout << arr->data[i] << "; ";
+  }
+
+  cout << endl;
 }
 
 int main() {
-  int a[] = {1, 2, 3, 4};
+  DynamicArray arr;
 
-  applyToArray(a, 4, square);
-  printArray(a, 4);
+  arr.size = 7;
+  arr.capacity = 7;
+  arr.data = new int[arr.capacity] {16, 4, 2, 32, 128, 8, 64};
 
-  applyToArray(a, 4, negate);
-  printArray(a, 4);
+  cout << "Source array: ";
+  printArray(&arr);
+
+  sortArray(&arr);
+
+  cout << "Sorted array: ";
+  printArray(&arr);
 
   return 0;
 }
 
-#pragma endregion
