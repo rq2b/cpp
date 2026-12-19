@@ -1,286 +1,229 @@
 #include <iostream>
-#include <iomanip> // i/o manipulation
-#include <cstdlib>
-#include <ctime>
+#include <string>
 
-// Задание: доработать класс Matrix
-// 1. В конструкторе заполнить матрицу случайнами значениями
-// 2. Написать деструктор
-// 3. Добавить int getSize()
-// 4. Добавить bool tryGet(int i, int j, int& value) - если индексы корректны, записывает arr[i][j] в value и возвращает true, иначе false.
-// 5. Добавить bool trySet(int i, int j, int value) - если индексы корректны, записывает значение и возвращает true, иначе false
-// 6. Добавить void fill(int value) - заполнить всю матрицу одним числом.
-// 7. Сделать render()
-// 8. Добавить void transpose() - транспонирование на месте.
-// 9. Добавить метод для подсчета суммы по каждому столбцу (возвращает массив с результатами)
-// 10. Добавить метод для подсчета суммы по каждой строке (возвращает массив с результатами)
-// 11. Добавить метод,  который подсчитывает сумму главной диагонали
-// 12. Добавить метод, который умножает матрицу на число
 
-using namespace std;
-
-class Matrix {
+class Thing
+{
 private:
-  int size;
-  int** arr;
+    std::string name;
 
 public:
-  Matrix(int size) {
-    if (size <= 0) {
-    this->size = 0;
-    arr = nullptr;
-    return;
-  }
-
-  this->size = size;
-  arr = new int*[size];
-
-  for (int i = 0; i < size; i++) {
-    arr[i] = new int[size];
-  }
-
-  randomize();
-  }
-
-  ~Matrix() {
-    if (arr == nullptr) {
-      return;
+    Thing(const std::string& name) :
+        name{ name }
+    {
     }
 
-    for (int i = 0; i < size; i++) {
-      delete[] arr[i];
+    std::string getName()
+    {
+        return this->name;
     }
 
-    delete[] arr;
-  }
-
-  void randomize() {
-    if (arr == nullptr) {
-      return;
+    void show()
+    {
+        std::cout << this->name << '\n';
     }
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        arr[i][j] = rand() % 100;
-      }
-    }
-  }
-
-  int getSize() const {
-    return size;
-  }
-
-  bool tryGet(int i, int j, int& value) const {
-    if (arr == nullptr || i < 0 || i >= size || j < 0 || j >= size) {
-      return false;
-    }
-
-    value = arr[i][j];
-    return true;
-  }
-
-  bool trySet(int i, int j, int value) {
-    if (arr == nullptr || i < 0 || i >= size || j < 0 || j >= size) {
-      return false;
-    }
-
-    arr[i][j] = value;
-    return true;
-  }
-
-  void fill(int value) {
-    if (arr == nullptr) {
-      return;
-    }
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        arr[i][j] = value;
-      }
-    }
-  }
-
-  int getMax() const {
-    if (arr == nullptr) {
-      return 0;
-    }
-
-    int max = arr[0][0];
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        if (arr[i][j] > max) {
-          max = arr[i][j];
-        }
-      }
-    }
-
-    return max;
-  }
-
-  void render() const {
-    if (arr == nullptr) {
-      return;
-    }
-
-    // zero-padding width
-    int width = to_string(getMax()).length();
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        // zero-padding with zeros to align with the widesst value
-        cout << setw(width) << setfill('0') << arr[i][j] << " ";
-      }
-
-      cout << endl << endl;
-    }
-  } 
-
-  void transpose() {
-    if (arr == nullptr) {
-      return;
-    }
-
-    for (int i = 0; i < size; i++) {
-      for (int j = i + 1; j < size; j++) {
-        swap(arr[i][j], arr[j][i]);
-      }
-    }
-  }
-
-  int* getColumnSums() const {
-    if (arr == nullptr) {
-      return nullptr;
-    }
-
-    int* sums = new int[size] {};
-
-    for (int j = 0; j < size; j++) {
-      for (int i = 0; i < size; i++) {
-        sums[j] += arr[i][j];
-      }
-    }
-
-    return sums;
-  }
-
-  int* getRowSums() const {
-    if (arr == nullptr) {
-      return nullptr;
-    }
-
-    int* sums = new int[size] {};
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        sums[i] += arr[i][j];
-      }
-    }
-
-    return sums;
-  }
-
-  int getDiagonalSum() const {
-    if (arr == nullptr) {
-      return 0;
-    }
-
-    int sum = 0;
-
-    for (int i = 0; i < size; i++) {
-      sum += arr[i][i];
-    }
-
-    return sum;
-  }
-
-  void multiply(int value) {
-    if (arr == nullptr) {
-      return;
-    }
-
-    for (int i = 0; i < size; i++) {
-      for (int j = 0; j < size; j++) {
-        arr[i][j] *= value;
-      }
-    }
-  }
 };
 
-void printArray(const int* const arr, int size) {
-  if (arr == nullptr || size <= 0) {
-    return;
-  }
 
-  for (int i = 0; i < size; i++) {
-    cout << arr[i] << "; ";
-  }
+class Backpack
+{
+private:
+    Thing** things;
+    int capacity;
+    int count;
 
-  cout << endl;
-}
+public:
+    Backpack(int capacity) :
+        things{ new Thing*[capacity] {} },
+        capacity{ capacity },
+        count{ 0 }
+    {
+    }
 
-int main() {
-  srand(time(nullptr));
+    ~Backpack()
+    {
+        delete[] this->things;
+    }
 
-  Matrix matrix(8);
+    bool addThing(Thing* thing)
+    {
+        if (this->count >= this->capacity)
+            return false;
 
-  cout << "Матрица 8x8, инициализированная случайными значениями:" << endl;
-  matrix.render();
+        this->things[this->count++] = thing;
+        return true;
+    }
 
+    Thing* getThing(int index)
+    {
+        if (index < 0 || index >= this->count)
+            return nullptr;
 
-  cout << "Размер матрицы: " << matrix.getSize() << endl;
+        return this->things[index];
+    }
 
+    Thing* removeThing(int index)
+    {
+        if (index < 0 || index >= this->count)
+            return nullptr;
 
-  int value;
+        Thing* thing = this->things[index];
 
-  if (matrix.tryGet(1, 2, value)) {
-    cout << "Элемент [1][2]: " << value << endl;
-  }
+        for (int i = index; i < this->count - 1; ++i)
+            this->things[i] = this->things[i + 1];
 
+        this->things[--this->count] = nullptr;
 
-  matrix.trySet(1, 2, 128);
+        return thing;
+    }
 
-  cout << endl << "Установка [1][2] в значение 128:" << endl;
-  matrix.render();
-
-
-  matrix.fill(65535);
-
-  cout << "Заполенние матрицы значениями 65535:" << endl;
-  matrix.render();
-
-
-  matrix.randomize();
-
-  cout << "Заполнение матрицы случайными значениями:" << endl;
-  matrix.render();
-
-  cout << "Матрица сумы рядов: ";
-  int* rowSums = matrix.getRowSums();
-  printArray(rowSums, matrix.getSize());
-  delete[] rowSums;
-
-
-  cout << "Матрицы сумы колонн: ";
-  int* columnSums = matrix.getColumnSums();
-  printArray(columnSums, matrix.getSize());
-  delete[] columnSums;
-
-
-  cout << "Сума главной диагонали: " << matrix.getDiagonalSum() << endl;
+    void show()
+    {
+        for (int i = 0; i < this->count; ++i)
+            this->things[i]->show();
+    }
+};
 
 
-  matrix.multiply(2);
+class Map
+{
+private:
+    Thing** things;
+    int capacity;
+    int count;
 
-  cout << endl << "Умножение на 2:" << endl;
-  matrix.render();
+public:
+    Map(int capacity) :
+        things{ new Thing*[capacity] {} },
+        capacity{ capacity },
+        count{ 0 }
+    {
+    }
+
+    ~Map()
+    {
+        delete[] this->things;
+    }
+
+    bool addThing(Thing* thing)
+    {
+        if (this->count >= this->capacity)
+            return false;
+
+        this->things[this->count++] = thing;
+        return true;
+    }
+
+    Thing* getThing(int index)
+    {
+        if (index < 0 || index >= this->count)
+            return nullptr;
+
+        return this->things[index];
+    }
+
+    Thing* removeThing(int index)
+    {
+        if (index < 0 || index >= this->count)
+            return nullptr;
+
+        Thing* thing = this->things[index];
+
+        for (int i = index; i < this->count - 1; ++i)
+            this->things[i] = this->things[i + 1];
+
+        this->things[--this->count] = nullptr;
+
+        return thing;
+    }
+
+    void show()
+    {
+        for (int i = 0; i < this->count; ++i)
+            this->things[i]->show();
+    }
+};
 
 
-  matrix.transpose();
+class Unit
+{
+private:
+    std::string name;
+    Backpack backpack;
 
-  cout << "Транспозирование:" << endl;
-  matrix.render();
+public:
+    Unit(const std::string& name, int capacity) :
+        name{ name },
+        backpack{ capacity }
+    {
+    }
 
-  return 0;
+    bool pickThing(Map* map, int index)
+    {
+        Thing* thing = map->getThing(index);
+
+        if (thing == nullptr)
+            return false;
+
+        if (!this->backpack.addThing(thing))
+            return false;
+
+        map->removeThing(index);
+
+        return true;
+    }
+
+    bool dropThing(Map* map, int index)
+    {
+        Thing* thing = this->backpack.getThing(index);
+
+        if (thing == nullptr)
+            return false;
+
+        if (!map->addThing(thing))
+            return false;
+
+        this->backpack.removeThing(index);
+
+        return true;
+    }
+
+    void showBackpack()
+    {
+        this->backpack.show();
+    }
+};
+
+
+int main()
+{
+    Map map{ 2 };
+
+    Thing* a = new Thing{ "A" };
+    Thing* b = new Thing{ "B" };
+    Thing* c = new Thing{ "C" };
+
+    map.addThing(a);
+    map.addThing(b);
+    if (!map.addThing(c)) {
+      std::cout << "в карте недостаточно места\n";
+    }
+
+    Unit player{ "player", 1 };
+
+    player.pickThing(&map, 0);
+    player.pickThing(&map, 1);
+
+    player.showBackpack();
+
+    player.dropThing(&map, 0);
+
+    map.show();
+
+    delete a;
+    delete b;
+    delete c;
+
+    return 0;
 }
 
