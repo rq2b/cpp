@@ -1,6 +1,9 @@
 #include <iostream>
 #include <string>
 
+// Развить предыдущее ДЗ.
+// Предусмотреть систему сражения юнитов. Можно рассмотреть пошаговую стратегию
+
 
 class Thing
 {
@@ -151,11 +154,86 @@ private:
     std::string name;
     Backpack backpack;
 
+    int health;
+    int attack;
+    int defense;
+    int damage;
+
+    bool unlimitedRetaliation;
+
 public:
-    Unit(const std::string& name, int capacity) :
+    Unit(
+        const std::string& name,
+        int capacity,
+        int health,
+        int attack,
+        int defense,
+        int damage,
+        bool unlimitedRetaliation
+    ) :
         name{ name },
-        backpack{ capacity }
+        backpack{ capacity },
+        health{ health },
+        attack{ attack },
+        defense{ defense },
+        damage{ damage },
+        unlimitedRetaliation{ unlimitedRetaliation }
     {
+    }
+
+    bool isAlive() const
+    {
+        return this->health > 0;
+    }
+
+    void showStats()
+    {
+        std::cout << this->name << '\n';
+        std::cout << "Health: " << this->health << '\n';
+        std::cout << "Attack: " << this->attack << '\n';
+        std::cout << "Defense: " << this->defense << '\n';
+        std::cout << "Damage: " << this->damage << '\n';
+    }
+
+    void takeDamage(int damage)
+    {
+        if (!this->isAlive())
+            return;
+
+        this->health -= damage;
+
+        if (this->health < 0)
+            this->health = 0;
+
+        std::cout << this->name << " takes " << damage << " damage; health: " << this->health << '\n';
+
+        if (!this->isAlive())
+            std::cout << this->name << " is defeated\n";
+    }
+
+    void attackUnit(Unit* target)
+    {
+        if (!this->isAlive() || target == nullptr)
+            return;
+
+        if (!target->isAlive())
+            return;
+
+        int damage = this->damage + this->attack - target->defense;
+
+        if (damage < 1)
+            damage = 1;
+
+        std::cout << this->name << " attacks " << target->name << '\n';
+
+        target->takeDamage(damage);
+
+        if (target->isAlive() && target->unlimitedRetaliation)
+        {
+            std::cout << target->name << " retaliates\n";
+
+            target->attackUnit(this);
+        }
     }
 
     bool pickThing(Map* map, int index)
@@ -197,32 +275,18 @@ public:
 
 int main()
 {
-    Map map{ 2 };
+    Unit griffin{"Griffin", 5, 25, 6, 6, 5, true};
+    Unit titan{"Titan", 5, 300, 24, 24, 50, false};
+    
+    griffin.showStats();
+    titan.showStats();
 
-    Thing* a = new Thing{ "A" };
-    Thing* b = new Thing{ "B" };
-    Thing* c = new Thing{ "C" };
+    griffin.attackUnit(&titan);
+    titan.attackUnit(&griffin);
+    griffin.attackUnit(&titan);
 
-    map.addThing(a);
-    map.addThing(b);
-    if (!map.addThing(c)) {
-      std::cout << "в карте недостаточно места\n";
-    }
-
-    Unit player{ "player", 1 };
-
-    player.pickThing(&map, 0);
-    player.pickThing(&map, 1);
-
-    player.showBackpack();
-
-    player.dropThing(&map, 0);
-
-    map.show();
-
-    delete a;
-    delete b;
-    delete c;
+    griffin.showStats();
+    titan.showStats();
 
     return 0;
 }

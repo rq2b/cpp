@@ -1,4 +1,25 @@
-в карте недостаточно места
-A
-B
-A
+Griffin
+Health: 25
+Attack: 6
+Defense: 6
+Damage: 5
+Titan
+Health: 300
+Attack: 24
+Defense: 24
+Damage: 50
+Griffin attacks Titan
+Titan takes 1 damage; health: 299
+Titan attacks Griffin
+Griffin takes 68 damage; health: 0
+Griffin is defeated
+Griffin
+Health: 0
+Attack: 6
+Defense: 6
+Damage: 5
+Titan
+Health: 299
+Attack: 24
+Defense: 24
+Damage: 50
